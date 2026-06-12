@@ -6,7 +6,7 @@ import { useGLTF, Center, Cloud } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
 
-const MODEL_URL = '/api/model/scene.gltf';
+const MODEL_URL = '/iron_throne.glb';
 
 function ThroneModel({ scale }: { scale: number }) {
   const { scene } = useGLTF(MODEL_URL);
