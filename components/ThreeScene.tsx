@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 import { Suspense, useState, useEffect, useRef } from 'react';
-import { useGLTF, Center } from '@react-three/drei';
+import { useGLTF, Center, Cloud } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
 
