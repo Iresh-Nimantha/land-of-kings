@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #030303;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Deep cinematic vignette */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.95) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle gold glow behind the text */
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Fire Sparks (Embers) */
+.particle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ember-particle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  50% { transform: translateY(-50vh) translateX(15px) scale(1.2); opacity: 1; }
+  90% { opacity: 0; }
+  100% { transform: translateY(-100vh) translateX(-15px) scale(0.5); opacity: 0; }
+}
+
+.content-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  z-index: 10;
+}
+
+.crown-icon {
+  opacity: 0;
+  animation: dropIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropIn {
+  0% { transform: translateY(-20px) scale(0.8); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Premium Text Styling */
+.title {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  font-size: 46px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  
+  /* Metallic Gold Gradient */
+  background: linear-gradient(180deg, #fff3c4 0%, #d8b24b 50%, #8a661c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Subtle glow */
+  filter: drop-shadow(0 2px 10px rgba(201, 168, 76, 0.2));
+  
+  /* Cinematic Zoom In */
+  opacity: 0;
+  animation: cinematicTitleIn 2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+@keyframes cinematicTitleIn {
+  0% { 
+    transform: scale(0.85); 
+    opacity: 0; 
+    filter: blur(8px) drop-shadow(0 2px 10px rgba(201, 168, 76, 0));
+  }
+  100% { 
+    transform: scale(1); 
+    opacity: 1; 
+    filter: blur(0px) drop-shadow(0 2px 10px rgba(201, 168, 76, 0.3));
+  }
+}
+
+.divider {
+  opacity: 0;
+  animation: fadeIn 1s ease-in 1s forwards;
+  filter: drop-shadow(0 0 5px rgba(201, 168, 76, 0.4));
+}
+
+/* Loading Area */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in 1.5s forwards;
+}
+
+.bar-track {
+  width: 260px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8a661c, #ffe699, #d8b24b);
+  border-radius: 2px;
+  animation: loadProgress 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+}
+
+/* A glowing tip at the front of the loading bar */
+.bar-flare {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 10px;
+  background: radial-gradient(circle, #fff 0%, transparent 70%);
+  filter: blur(2px);
+}
+
+@keyframes loadProgress {
+  0% { width: 0%; }
+  30% { width: 45%; }
+  60% { width: 65%; }
+  100% { width: 100%; }
+}
+
+.loading-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: rgba(201, 168, 76, 0.7);
+  margin: 0;
+  text-transform: uppercase;
+  animation: pulseOpacity 2s infinite ease-in-out;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.enter-realm-btn:hover {
+  background: linear-gradient(180deg, rgba(216,178,75,0.3) 0%, rgba(138,102,28,0.2) 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 0 25px rgba(216, 178, 75, 0.5), inset 0 0 15px rgba(216, 178, 75, 0.2) !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5) !important;
+  border-color: #fff2c8 !important;
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    border-color: rgba(216, 178, 75, 0.7);
+    box-shadow: 0 0 15px rgba(216, 178, 75, 0.2);
+  }
+  50% {
+    border-color: rgba(216, 178, 75, 1);
+    box-shadow: 0 0 25px rgba(216, 178, 75, 0.5);
+  }
+}
+
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
